@@ -1,16 +1,21 @@
 function observeEffects(selector, delayStep = 500, stagger = false) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        const delay = stagger ? i * delayStep : delayStep;
-        setTimeout(() => {
-          entry.target.classList.add("effect");
-        }, delay);
-      } else {
-        entry.target.classList.remove("effect");
-      }
-    });
-  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const delay = stagger ? i * delayStep : delayStep;
+          setTimeout(() => {
+            entry.target.classList.add("effect");
+          }, delay);
+        } else {
+          entry.target.classList.remove("effect");
+        }
+      });
+    },
+    {
+      threshold: 0.5,
+    }
+  );
   document.querySelectorAll(selector).forEach((el) => observer.observe(el));
 }
 
